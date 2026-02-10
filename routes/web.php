@@ -18,7 +18,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/aspirasi', [AspirasiController::class, 'index'])->name('aspirasi.index');
 
     // Resource route aspirasi (CRUD aspirasi)
-    Route::resource('aspirasi', AspirasiController::class)->except(['index']);
+    Route::resource('aspirasi', AspirasiController::class);
 
     // Tambah response ke aspirasi
     Route::post('/aspirasi/{aspirasi}/responses', [ResponseController::class, 'store'])->name('responses.store');
@@ -26,7 +26,6 @@ Route::middleware(['auth'])->group(function () {
     // Khusus admin: update status aspirasi + kelola akun user
     Route::middleware(['CekRole:admin'])->group(function () {
         Route::post('/aspirasi/{aspirasi}/update-status', [AspirasiController::class, 'updateStatus'])->name('aspirasi.updateStatus');
-        
         Route::resource('user', UserController::class);
     });
 });

@@ -24,7 +24,7 @@
         <td>Kategori</td>
         <td>
         <select name="kategori_id" required>
-    <option value="">-- Pilih Kategori--</option>
+    <option value="">-- Pilih Kategori --</option>
     @foreach ($kategori as $kategori)
         <option value="{{ $kategori->id }}">{{ $kategori->nama_kategori }}</option>
     @endforeach

@@ -35,7 +35,7 @@
                     {{ $item->title }}
                 </a>
             </td>
-            <td>{{ $item->kategori->nama_kategori ?? '-' }}</td>
+            <td>{{ $item->kategori->nama_kategori }}</td>
             <td>
                 @if(Auth::user()->role === 'admin')
                     <form method="POST" action="{{ route('aspirasi.updateStatus', $item->id) }}">

@@ -17,9 +17,7 @@
         @if ($aspirasi->photo)
             <p><strong>Pendukung:</strong></p>
             <!-- perbaikan path foto -->
-            <img src="{{ asset('storage/' . $aspirasi->photo) }}" 
-                 alt="Foto" 
-                 style="max-width: 420px; height: auto; border: 1px solid #ccc; padding: 4px;">
+            <img src="{{ asset('storage/' . $aspirasi->photo) }}" alt="Foto" style="max-width: 420px; height: auto; border: 1px solid #ccc; padding: 4px;">
         @endif
     </section>
 
@@ -72,7 +70,5 @@
             <strong>Aspirasi ini telah ditutup. Anda tidak dapat mengirim balasan.</strong>
         </p>
     @endif
-
-    <p><a href="{{ route('aspirasi.index') }}">Kembali ke daftar aspirasi</a></p>
 </article>
 @endsection
