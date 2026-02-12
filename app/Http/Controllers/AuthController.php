@@ -22,7 +22,7 @@ class AuthController extends Controller
             // Jika berhasil, regenerasi session untuk mencegah session fixation attack
             $request->session()->regenerate();
             // Redirect ke halaman aspirasi
-            return redirect()->route('aspirasi.index');
+            return redirect()->route('aspirasi.index')->with('success', 'Login berhasil!');
         }
             // Jika autentidikasi gagal, kembali ke halaman sebelumnya dengan pesan error
             return back()->withErrors(['username' => 'Username atau password salah']);

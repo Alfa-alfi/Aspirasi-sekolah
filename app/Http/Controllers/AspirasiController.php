@@ -27,7 +27,6 @@ class AspirasiController extends Controller
     return view('aspirasi.index', compact('title', 'aspirasi'));
 }
 
-
     public function create()
     {
         $title = 'Form Aspirasi';

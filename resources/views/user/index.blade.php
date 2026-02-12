@@ -30,7 +30,7 @@
                 <td>{{ $user->kelas }}</td>
                 <td>{{ $user->role }}</td>
                 <td>
-                    <a href="{{ route('user.edit', $user->id) }}">Edit</a> |
+                    <a href="{{ route('user.edit', $user->id) }}"><button>Edit</button></a> |
                     <form method="POST" action="{{ route('user.destroy', $user->id) }}" style="display:inline" onsubmit="return confirm('Yakin ingin menghapus user ini?')">
                         @csrf
                         @method('DELETE')

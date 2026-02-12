@@ -59,7 +59,7 @@ class UserController extends Controller
         'password' => 'nullable|min:6',
     ]);
 
-    $user->update([
+    $data = ([
         'username' => $request->username,
         'name' => $request->name,
         'nis' => $request->nis,

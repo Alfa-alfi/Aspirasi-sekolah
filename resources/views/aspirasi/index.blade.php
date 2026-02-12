@@ -3,7 +3,7 @@
 @section('content')
 
 @if (session('success'))
-    <p>{{ session('success') }}</p>
+    <p style="color: green">{{ session('success') }}</p>
 @endif
 <table border="1" cellpadding="5">
     <thead>
