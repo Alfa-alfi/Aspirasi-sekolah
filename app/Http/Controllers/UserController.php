@@ -59,28 +59,32 @@ class UserController extends Controller
         'password' => 'nullable|min:6',
     ]);
 
-    $data = ([
+    $data = [
         'username' => $request->username,
         'name' => $request->name,
         'nis' => $request->nis,
         'kelas' => $request->kelas,
-        'password' => $request->password,
-    ]);
+    ];
 
     if ($request->filled('password')) {
-        $user['password'] = Hash::make($request->password);
+        $data['password'] = Hash::make($request->password);
     }
-    
-    return redirect()->route('user.index')
-        ->with('success', 'Akun siswa berhasil diperbarui!');
+
+    $user->update($data);
+
+    return redirect()->route('user.index')->with('success', 'Akun siswa berhasil diperbarui!');
     }
     
     public function destroy($id)
     {
         $user = User::findOrFail($id);
+
+        if ($user->role === 'admin') {
+            return redirect()->route('user.index')->with('error', 'Tidak dapat menghapus akun admin!');
+        }
+        
         $user->delete();
 
-        return redirect()->route('user.index')
-            ->with('success', 'Akun siswa berhasil dihapus!');
+        return redirect()->route('user.index')->with('success', 'Akun siswa berhasil dihapus!');
     }
 }

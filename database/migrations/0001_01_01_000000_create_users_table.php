@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('username')->unique();
             $table->string('password');
             $table->enum('role', ['admin', 'user'])->default('user');
-            $table->string('nis', length:5 )->nullable();
+            $table->string('nis', length:5)->nullable();
             $table->string('kelas')->nullable();
             $table->timestamps();
         });

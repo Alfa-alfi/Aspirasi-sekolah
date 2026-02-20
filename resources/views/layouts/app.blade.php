@@ -6,7 +6,7 @@
 <body>
     <h1>Aspirasi Sekolah</h1>
     <hr>
-    <nav style="display: flex; align-items:center; gap: 10px;">
+    <nav style="display: flex; align-items: center; gap: 10px;">
         <a href="{{ route('home') }}">Home</a> |
         <!-- jika rolenya siswa maka tambah user tidak muncul -->
         @if (auth()->user()->role === 'user')

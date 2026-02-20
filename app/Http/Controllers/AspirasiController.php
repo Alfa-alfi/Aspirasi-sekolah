@@ -61,8 +61,7 @@ class AspirasiController extends Controller
             'status' => 'diajukan',
         ]);
 
-        return redirect()->route('aspirasi.index')
-            ->with('success', 'Aspirasi berhasil dibuat!');
+        return redirect()->route('aspirasi.index')->with('success', 'Aspirasi berhasil dibuat!');
     }
     public function show($id)
 {

@@ -5,8 +5,13 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ResponseController;
 use App\Http\Controllers\UserController;
-// atau bisa pakai cara mudah yaitu, use App\Http\Controller\{ AspirasiController, AuthController, ResponController, UserController,}; 
+
+// atau cara mudah yaitu, use App\Http\Controller\ { 
+// AspirasiController, AuthController, ResponController, UserController, 
+// }; 
 // php artisan route:list
+
+// Route::get('auth/login', [App\Http\Controllers\AuthController::class, 'showLoginForm'])->name('login');
 
 Route::get('auth/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('auth/postLogin', [AuthController::class, 'login'])->name('postLogin');
